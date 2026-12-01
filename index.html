@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Military Awards 2026 | La Junta Militar</title>
+
+    <meta name="description" content="Military Awards 2026. La ceremonia anual de reconocimientos de La Junta Militar.">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080808;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* NAVEGACIÓN */
+
+        header {
+            width: 100%;
+            height: 90px;
+            padding: 0 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #090909;
+            border-bottom: 1px solid #302719;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-symbol {
+            width: 52px;
+            height: 52px;
+            border: 1px solid #c5a052;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 25px;
+            color: #d5ad58;
+        }
+
+        .logo h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 15px;
+            letter-spacing: 2px;
+        }
+
+        .logo p {
+            color: #b69a60;
+            font-size: 9px;
+            letter-spacing: 3px;
+            margin-top: 5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #cccccc;
+            font-size: 11px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d5ad58;
+        }
+
+        .nav-vote {
+            border: 1px solid #c5a052;
+            padding: 12px 24px;
+            color: #d5ad58;
+        }
+
+        /* PORTADA PRINCIPAL */
+
+        .hero {
+            min-height: 750px;
+            height: calc(100vh - 90px);
+            max-height: 1000px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(5,5,5,0.97),
+                    rgba(5,5,5,0.65),
+                    rgba(5,5,5,0.88)
+                ),
+                url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1920&q=85');
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    0deg,
+                    #080808 0%,
+                    transparent 30%,
+                    transparent 75%,
+                    #080808 100%
+                );
+
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 30px;
+        }
+
+        .edition {
+            color: #d5ad58;
+            letter-spacing: 8px;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(55px, 9vw, 115px);
+            line-height: 1.05;
+            letter-spacing: 8px;
+            font-weight: 600;
+        }
+
+        .hero h1 span {
+            color: #d5ad58;
+        }
+
+        .gold-line {
+            height: 2px;
+            width: 110px;
+            background: #d5ad58;
+            margin: 35px auto;
+        }
+
+        .hero-description {
+            color: #cccccc;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .button {
+            text-decoration: none;
+            padding: 17px 30px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .button-gold {
+            background: #c5a052;
+            color: #080808;
+        }
+
+        .button-gold:hover {
+            background: #e6c77e;
+            transform: translateY(-3px);
+        }
+
+        .button-outline {
+            border: 1px solid #c5a052;
+            color: white;
+        }
+
+        .button-outline:hover {
+            background: #c5a052;
+            color: #080808;
+        }
+
+        .hero-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 100px;
+            color: #c5a052;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* SECCIÓN DE CATEGORÍAS */
+
+        .categories {
+            padding: 110px 8%;
+            text-align: center;
+            background: #080808;
+        }
+
+        .section-subtitle {
+            color: #c5a052;
+            font-size: 11px;
+            letter-spacing: 5px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 42px);
+            margin-top: 20px;
+            margin-bottom: 60px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .category-card {
+            background: #111111;
+            border: 1px solid #302719;
+            padding: 35px 25px;
+            text-align: left;
+            min-height: 210px;
+            transition: 0.3s;
+        }
+
+        .category-card:hover {
+            border-color: #c5a052;
+            transform: translateY(-7px);
+        }
+
+        .category-number {
+            color: #c5a052;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .category-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-top: 28px;
+            margin-bottom: 15px;
+        }
+
+        .category-card p {
+            color: #999999;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* HISTORIA */
+
+        .history {
+            padding: 110px 20px;
+            background: #111111;
+            text-align: center;
+        }
+
+        .history h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(27px, 4vw, 40px);
+            margin: 25px 0;
+        }
+
+        .history-description {
+            color: #aaaaaa;
+            max-width: 650px;
+            margin: auto;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .history-years {
+            display: flex;
+            justify-content: center;
+            gap: 75px;
+            margin-top: 60px;
+        }
+
+        .year h3 {
+            font-family: 'Cinzel', serif;
+            color: #d5ad58;
+            font-size: 35px;
+        }
+
+        .year p {
+            color: #888888;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #070707;
+            border-top: 1px solid #302719;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-family: 'Cinzel', serif;
+            color: #d5ad58;
+            letter-spacing: 3px;
+            font-size: 19px;
+        }
+
+        footer p {
+            color: #888888;
+            font-size: 12px;
+            margin: 15px 0 25px;
+        }
+
+        footer small {
+            color: #555555;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        /* ADAPTACIÓN A CELULARES */
+
+        @media (max-width: 900px) {
+
+            header {
+                height: auto;
+                padding: 20px;
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-footer {
+                margin-top: 70px;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .hero {
+                min-height: 700px;
+                height: auto;
+            }
+
+            .hero h1 {
+                letter-spacing: 3px;
+            }
+
+            .edition {
+                letter-spacing: 4px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-footer {
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+
+            .categories {
+                padding: 80px 6%;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .history-years {
+                gap: 30px;
+            }
+
+            .year h3 {
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+
+            <div class="logo-symbol">
+                MA
+            </div>
+
+            <div>
+                <h2>MILITARY AWARDS</h2>
+                <p>LA JUNTA MILITAR</p>
+            </div>
+
+        </div>
+
+        <nav>
+            <a href="#inicio">INICIO</a>
+            <a href="#categorias">CATEGORÍAS</a>
+            <a href="#historia">HISTORIA</a>
+            <a href="#categorias" class="nav-vote">VOTAR</a>
+        </nav>
+
+    </header>
+
+
+    <!-- PORTADA -->
+
+    <section class="hero" id="inicio">
+
+        <div class="hero-content">
+
+            <p class="edition">
+                III EDICIÓN · 2026
+            </p>
+
+            <h1>
+                MILITARY<br>
+                <span>AWARDS</span>
+            </h1>
+
+            <div class="gold-line"></div>
+
+            <p class="hero-description">
+                Una noche para reconocer a quienes hicieron historia.
+                Celebramos los momentos, las personas y las leyendas
+                que marcaron nuestro año.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#categorias" class="button button-gold">
+                    DESCUBRIR PREMIOS
+                </a>
+
+                <a href="#historia" class="button button-outline">
+                    NUESTRA HISTORIA
+                </a>
+
+            </div>
+
+            <div class="hero-footer">
+                <span>LA JUNTA MILITAR</span>
+                <span>EST. 2024</span>
+                <span>EDICIÓN 2026</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORÍAS -->
+
+    <section class="categories" id="categorias">
+
+        <p class="section-subtitle">
+            LOS RECONOCIMIENTOS
+        </p>
+
+        <h2 class="section-title">
+            LAS CATEGORÍAS
+        </h2>
+
+        <div class="category-grid">
+
+            <article class="category-card">
+                <span class="category-number">01</span>
+                <h3>PERSONALIDAD DEL AÑO</h3>
+                <p>El integrante que dejó su huella durante el año.</p>
+            </article>
+
+            <article class="category-card">
+                <span class="category-number">02</span>
+                <h3>VIEWER DEL AÑO</h3>
+                <p>El espectador más destacado de la comunidad.</p>
+            </article>
+
+            <article class="category-card">
+                <span class="category-number">03</span>
+                <h3>LABURANTE DEL AÑO</h3>
+                <p>Un reconocimiento al esfuerzo y la dedicación.</p>
+            </article>
+
+            <article class="category-card">
+                <span class="category-number">04</span>
+                <h3>PREMIOS ESPECIALES</h3>
+                <p>Reconocimientos únicos para momentos inolvidables.</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- HISTORIA -->
+
+    <section class="history" id="historia">
+
+        <p class="section-subtitle">
+            NUESTRA HISTORIA
+        </p>
+
+        <h2>TRES AÑOS DE HISTORIA</h2>
+
+        <p class="history-description">
+            Lo que comenzó como una simple tradición se convirtió
+            en uno de los eventos más esperados de La Junta Militar.
+            Tres ediciones, innumerables recuerdos y una comunidad
+            que sigue escribiendo su propia historia.
+        </p>
+
+        <div class="history-years">
+
+            <div class="year">
+                <h3>2024</h3>
+                <p>PRIMERA EDICIÓN</p>
+            </div>
+
+            <div class="year">
+                <h3>2025</h3>
+                <p>SEGUNDA EDICIÓN</p>
+            </div>
+
+            <div class="year">
+                <h3>2026</h3>
+                <p>TERCERA EDICIÓN</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>MILITARY AWARDS 2026</h3>
+
+        <p>Una producción de La Junta Militar.</p>
+
+        <small>
+            © 2026 · TODOS LOS DERECHOS RESERVADOS
+        </small>
+
+    </footer>
+
+</body>
+</html>
