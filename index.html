@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,9 +10,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/Css/index.css">
 </head>
 
 <body>
@@ -183,17 +185,17 @@
 
             <div class="edition-grid">
 
-                <div class="edition-card">
+                <a href="edicion-2024.html" class="edition-card">
                     <div class="edition-year">2024</div>
                     <h3>Primera edición</h3>
                     <p>El comienzo de una tradición.</p>
-                </div>
+                </a>
 
-                <div class="edition-card">
+                <a href="/edicion-2025.html" class="edition-card">
                     <div class="edition-year">2025</div>
                     <h3>Segunda edición</h3>
                     <p>Un nuevo año, nuevos protagonistas.</p>
-                </div>
+                </a>
 
                 <div class="edition-card">
                     <div class="edition-year">2026</div>
@@ -293,7 +295,7 @@
             alert('El sistema de votaciones estará disponible próximamente.');
         }
 
-        document.getElementById('loginModal').addEventListener('click', function(event) {
+        document.getElementById('loginModal').addEventListener('click', function (event) {
             if (event.target === this) {
                 closeLogin();
             }
@@ -302,4 +304,5 @@
     </script>
 
 </body>
+
 </html>

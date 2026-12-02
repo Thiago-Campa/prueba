@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Military Awards 2025 | LJM</title>
+
+    <link rel="stylesheet" href="./Css/edicion-2025.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="brand">
+            <div class="brand-symbol">LJM</div>
+            <div class="brand-text">
+                <span>LA JUNTA MILITAR</span>
+                <small>MILITARY AWARDS</small>
+            </div>
+        </a>
+
+        <a href="index.html" class="back-link">← VOLVER AL INICIO</a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="hero-label">SEGUNDA EDICIÓN</p>
+            <h1>MILITARY <span>AWARDS</span></h1>
+            <div class="hero-line"></div>
+            <p class="hero-description">
+                Una noche para recordar los momentos, las hazañas y las figuras
+                que marcaron la historia de La Junta Militar.
+            </p>
+            <div class="edition-year">2025</div>
+        </section>
+
+        <section class="main-award">
+            <div class="main-award-box">
+                <p class="main-award-label">MÁXIMO RECONOCIMIENTO</p>
+                <h2>MILITAR DEL AÑO</h2>
+
+                <div class="main-award-divider"></div>
+
+                <p class="main-award-winner">SEBA</p>
+                <p class="main-award-percent">25% <span>· 2 VOTOS</span></p>
+
+                <p class="main-award-description">
+                    Ganador oficial de Militar del Año 2025.
+                    Tras el empate en votos, Juan cedió voluntariamente
+                    la victoria a Seba.
+                </p>
+
+                <div class="official-winner">GANADOR OFICIAL</div>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div class="section-heading">
+                <p>LOS RESULTADOS</p>
+                <h2>TERNAS <span>2025</span></h2>
+                <div class="gold-divider"></div>
+                <small>13 CATEGORÍAS · 8 VOTANTES</small>
+            </div>
+
+            <div class="results-grid" id="results-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-brand">LA JUNTA MILITAR</div>
+        <p>MILITARY AWARDS 2025</p>
+        <small>Una historia escrita por sus integrantes.</small>
+    </footer>
+
+    <script>
+        const totalVotes = 8;
+
+        const categories = [
+            {
+                name: "Aporte del Año",
+                candidates: [
+                    { name: "Juan con la creación del pontificado", votes: 6 },
+                    { name: "Seba administrando y configurando los directos", votes: 2 }
+                ]
+            },
+            {
+                name: "Juego Decepción del Año",
+                candidates: [
+                    { name: "Rainbow Six Siege", votes: 3, winner: true },
+                    { name: "ARK", votes: 3, tied: true },
+                    { name: "Euro Truck", votes: 2 }
+                ]
+            },
+            {
+                name: "Juego del Año",
+                candidates: [
+                    { name: "CS2", votes: 5 },
+                    { name: "Project Zomboid", votes: 2 },
+                    { name: "Rocket League", votes: 1 }
+                ]
+            },
+            {
+                name: "Cadete del Año",
+                candidates: [
+                    { name: "Tomi Grande", votes: 7 },
+                    { name: "Santino", votes: 1 }
+                ]
+            },
+            {
+                name: "Dupla del Año",
+                candidates: [
+                    { name: "Juan y Seba", votes: 6 },
+                    { name: "Mauri y Wini", votes: 2 }
+                ]
+            },
+            {
+                name: "Desaparecido del Año",
+                candidates: [
+                    { name: "Falopa (Mes y medio)", votes: 5 },
+                    { name: "Sas", votes: 3 }
+                ]
+            },
+            {
+                name: "Momento del Año",
+                candidates: [
+                    { name: "Se metió un puto murciélago (Enano)", votes: 2 },
+                    { name: "Gol y pedo (Seba)", votes: 1 },
+                    { name: "Juan pásame tu arma (Wini)", votes: 1 },
+                    { name: "Pedo fuerte (Seba)", votes: 1 },
+                    { name: "Yes I can't (Juan)", votes: 1 },
+                    { name: "Ahora van a cagar (Tomi Grande)", votes: 1 },
+                    { name: "Dale vidrio molido (Juan)", votes: 1 }
+                ]
+            },
+            {
+                name: "Mayor Fail del Año",
+                candidates: [
+                    { name: "Ahora cagaron (Tomi Grande)", votes: 4 },
+                    { name: "A tu izquierda (Sas)", votes: 2 },
+                    { name: "Fail con granada", votes: 2 }
+                ]
+            },
+            {
+                name: "Mejor Papa",
+                candidates: [
+                    { name: "Alberto I", votes: 3 },
+                    { name: "Martin Miguel I", votes: 2 },
+                    { name: "Pablo I", votes: 1 },
+                    { name: "Alberto II", votes: 1 },
+                    { name: "Ruben I", votes: 1 }
+                ]
+            },
+            {
+                name: "Mejor Clip de Stream",
+                candidates: [
+                    { name: "De 9 a 4", votes: 3 },
+                    { name: "Aprueba de pelotudos", votes: 2 },
+                    { name: "Sas cantor", votes: 1 },
+                    { name: "Seba es el fiu fiu fiuuuu", votes: 1 },
+                    { name: "Mauri y su jugada", votes: 1 }
+                ]
+            },
+            {
+                name: "Mejores Externos LJM",
+                candidates: [
+                    { name: "Carleto (Cuñado de Tomi, Salta)", votes: 5 },
+                    { name: "Benja (San Luis)", votes: 2 },
+                    { name: "Juan Cruz (Buenos Aires)", votes: 1 }
+                ]
+            },
+            {
+
+                name: "Mejor Momento Salta",
+                candidates: [
+                    { name: "Tenés tapa de empanadas (Juan)", votes: 3, tied: true },
+                    { name: "Monopolio Mafioso (Todos)", votes: 3, winner: true },
+                    { name: "La casa rechina (Sas)", votes: 2 }
+                ]
+            },
+
+            {
+                name: "Militar del Año",
+                candidates: [
+                    { name: "Seba", votes: 2, winner: true, official: true },
+                    { name: "Juan", votes: 2, tied: true },
+                    { name: "Enano", votes: 1 },
+                    { name: "Wini", votes: 1 },
+                    { name: "Sas", votes: 1 },
+                    { name: "Tomi", votes: 1 }
+                ]
+            }
+        ];
+
+        const resultsGrid = document.getElementById("results-grid");
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[character]);
+        }
+
+        categories.forEach((category, index) => {
+            const highestVotes = Math.max(...category.candidates.map(candidate => candidate.votes));
+
+            const card = document.createElement("article");
+            card.className = "result-card";
+
+            const candidatesHTML = category.candidates.map(candidate => {
+                const percentage = (candidate.votes / totalVotes) * 100;
+
+                let statusHTML = "";
+
+                if (candidate.official) {
+                    statusHTML = '<span class="winner-label official-label">GANADOR OFICIAL</span>';
+                } else if (candidate.winner || (!category.candidates.some(item => item.winner || item.official) && candidate.votes === highestVotes)) {
+                    statusHTML = '<span class="winner-label">GANADOR</span>';
+                } else if (candidate.tied) {
+                    statusHTML = '<span class="tie-label">EMPATE EN VOTOS</span>';
+                }
+
+                return `
+                    <div class="candidate">
+                        <div class="candidate-info">
+                            <span class="candidate-name">${escapeHTML(candidate.name)}</span>
+                            <div class="candidate-result">
+                                <span class="candidate-percent">${percentage.toLocaleString("es-AR", { maximumFractionDigits: 1 })}%</span>
+                                <span class="candidate-votes">${candidate.votes} votos</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill ${candidate.official ? "official-fill" : ""}"
+                                 style="width: ${percentage}%"></div>
+                        </div>
+
+                        ${statusHTML}
+                    </div>
+                `;
+            }).join("");
+
+            card.innerHTML = `
+                <div class="main-category">
+                    <span class="category-number">${String(index + 1).padStart(2, "0")}</span>
+                    <h3>${escapeHTML(category.name)}</h3>
+                </div>
+                <div class="candidate-list">
+                    ${candidatesHTML}
+                </div>
+            `;
+
+            resultsGrid.appendChild(card);
+        });
+    </script>
+
+</body>
+
+</html>

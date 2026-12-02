@@ -1,0 +1,495 @@
+:root {
+    --background: #090b0a;
+    --surface: #111512;
+    --surface-light: #191f1a;
+    --gold: #c6a45b;
+    --gold-light: #e4c982;
+    --text: #f0eee8;
+    --muted: #92978f;
+    --green: #6d966e;
+    --border: rgba(198, 164, 91, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    min-height: 85px;
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: #0b0e0c;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.brand-symbol {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+
+.brand-text small {
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.back-link {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.back-link:hover {
+    color: var(--gold-light);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 390px;
+    padding: 85px 20px 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, rgba(91, 112, 75, 0.13), transparent 65%),
+        linear-gradient(180deg, #101611, #090b0a);
+}
+
+.hero-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(36px, 7vw, 70px);
+    font-weight: 500;
+    letter-spacing: 5px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-line {
+    width: 100px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px 0;
+}
+
+.hero-description {
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.edition-year {
+    margin-top: 28px;
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    letter-spacing: 8px;
+}
+
+/* MAIN AWARD */
+
+.main-award {
+    padding: 20px 8% 75px;
+}
+
+.main-award-box {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 45px 25px;
+    text-align: center;
+    border: 1px solid var(--gold);
+    background:
+        radial-gradient(ellipse at center, rgba(198, 164, 91, 0.12), transparent 70%),
+        var(--surface);
+    position: relative;
+}
+
+.main-award-label {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.main-award-box h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+.main-award-divider {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+    margin: 22px auto;
+}
+
+.main-award-winner {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(35px, 6vw, 55px);
+    color: var(--gold-light);
+    letter-spacing: 5px;
+    font-weight: 700;
+}
+
+.main-award-percent {
+    margin-top: 12px;
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.main-award-percent span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.main-award-description {
+    max-width: 510px;
+    margin: 20px auto 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.official-winner {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 9px 18px;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* RESULTS */
+
+.results-section {
+    padding: 35px 8% 100px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading p {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 span {
+    color: var(--gold);
+}
+
+.gold-divider {
+    width: 70px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+.section-heading small {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* GRID */
+
+.results-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.result-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.result-card:hover {
+    border-color: var(--border);
+    transform: translateY(-3px);
+}
+
+.main-category {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.category-number {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    opacity: 0.8;
+}
+
+.main-category h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+
+/* CANDIDATES */
+
+.candidate {
+    margin-bottom: 20px;
+}
+
+.candidate:last-child {
+    margin-bottom: 0;
+}
+
+.candidate-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+
+.candidate-name {
+    color: var(--text);
+    font-size: 11px;
+    line-height: 1.6;
+    max-width: 72%;
+}
+
+.candidate-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    gap: 3px;
+}
+
+.candidate-percent {
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.candidate-votes {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: #272d28;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--green);
+    transition: width 0.8s ease;
+}
+
+.progress-fill.official-fill {
+    background: var(--gold);
+}
+
+/* WINNER LABELS */
+
+.winner-label,
+.tie-label {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 8px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.winner-label {
+    color: var(--gold-light);
+    background: rgba(198, 164, 91, 0.12);
+    border: 1px solid rgba(198, 164, 91, 0.3);
+}
+
+.official-label {
+    color: #d9e9d5;
+    background: rgba(109, 150, 110, 0.15);
+    border-color: rgba(109, 150, 110, 0.5);
+}
+
+.tie-label {
+    color: #c5c9c3;
+    background: rgba(150, 150, 150, 0.1);
+    border: 1px solid rgba(150, 150, 150, 0.25);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 45px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: #080a08;
+}
+
+.footer-brand {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+}
+
+footer p {
+    margin-top: 12px;
+    color: var(--text);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+footer small {
+    display: block;
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .results-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .main-award {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
+    }
+
+    .main-award-box {
+        padding: 35px 18px;
+    }
+
+    .main-award-box h2 {
+        font-size: 17px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .result-card {
+        padding: 20px 16px;
+    }
+
+    .main-category h3 {
+        font-size: 12px;
+    }
+
+    .candidate-name {
+        font-size: 10px;
+    }
+}
