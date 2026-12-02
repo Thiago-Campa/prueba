@@ -243,6 +243,8 @@
 
     <!-- LOGIN MODAL -->
 
+        <!-- LOGIN MODAL -->
+
     <div class="modal" id="loginModal">
 
         <div class="login-box">
@@ -255,9 +257,9 @@
                 MILITARY AWARDS
             </div>
 
-            <form onsubmit="showLoginMessage(event)">
-                <input type="text" placeholder="Nombre de usuario" required>
-                <input type="password" placeholder="Contraseña" required>
+            <form onsubmit="iniciarSesion(event)">
+                <input type="text" id="loginUsuario" placeholder="Nombre de usuario" required>
+                <input type="password" id="loginPassword" placeholder="Contraseña" required>
 
                 <button type="submit" class="button button-gold">
                     Iniciar sesión
@@ -285,9 +287,24 @@
             document.getElementById('loginModal').classList.remove('active');
         }
 
-        function showLoginMessage(event) {
+        async function iniciarSesion(event) {
             event.preventDefault();
-            alert('El sistema de inicio de sesión todavía no está habilitado.');
+            const usuario = document.getElementById('loginUsuario').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const r = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ usuario, password })
+                });
+                const data = await r.json();
+                if (!r.ok) return alert(data.error || 'No se pudo iniciar sesión');
+                closeLogin();
+                alert('Bienvenido, ' + data.usuario);
+            } catch (e) {
+                alert('Error de conexión');
+            }
         }
 
         function showComingSoon(event) {
