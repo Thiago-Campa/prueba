@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Military Awards 2024 | La Junta Militar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./Css/edicion-2024.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand">
+            <div class="brand-symbol">LJM</div>
+
+            <div class="brand-text">
+                <h2>MILITARY AWARDS</h2>
+                <p>LA JUNTA MILITAR</p>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-link">
+            VOLVER AL INICIO
+        </a>
+    </header>
+
+    <!-- PORTADA -->
+    <section class="hero">
+        <span class="hero-label">ARCHIVO HISTÓRICO · PRIMERA EDICIÓN</span>
+
+        <h1>
+            MILITARY AWARDS
+            <span>2024</span>
+        </h1>
+
+        <div class="hero-line"></div>
+
+        <p class="hero-description">
+            La primera edición de los premios oficiales de La Junta Militar.
+            Un reconocimiento a los momentos, las historias y los integrantes
+            que marcaron el año.
+        </p>
+    </section>
+
+    <!-- MILITAR DEL AÑO -->
+    <section class="main-award">
+        <div class="main-award-box">
+
+            <p class="main-award-label">
+                EL MÁXIMO RECONOCIMIENTO
+            </p>
+
+            <h2>MILITAR DEL AÑO 2024</h2>
+
+            <div class="main-award-winner">JUAN</div>
+
+            <p class="main-award-percent">
+                50% DE LOS VOTOS
+            </p>
+
+            <p class="main-award-description">
+                3 de los 6 votos emitidos. Reconocido como el integrante
+                más destacado de La Junta Militar durante 2024.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <main class="results-section">
+
+        <div class="section-heading">
+            <span>LOS PREMIADOS</span>
+
+            <h2>TERNA POR TERNA</h2>
+
+            <p>
+                Todos los candidatos y resultados oficiales de la edición 2024.
+            </p>
+
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="results-grid" id="results-grid">
+            <!-- Las ternas se generan automáticamente con JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>MILITARY AWARDS</h3>
+
+        <p>LA JUNTA MILITAR · EDICIÓN 2024</p>
+
+        <p>ARCHIVO HISTÓRICO OFICIAL</p>
+    </footer>
+
+    <!-- RESULTADOS Y FUNCIONALIDAD -->
+    <script>
+
+        const totalVotes = 6;
+
+        const categories = [
+
+            {
+                name: "Susto del año",
+                candidates: [
+                    { name: "Seba en Gmod", votes: 1 },
+                    { name: "Seba y Juan en Gmod", votes: 2 },
+                    { name: "Seba en DarckHours", votes: 3 }
+                ]
+            },
+
+            {
+                name: "Pollera del año",
+                candidates: [
+                    { name: "Tomi", votes: 3 },
+                    { name: "Sas", votes: 2 },
+                    { name: "Wini", votes: 1 }
+                ]
+            },
+
+            {
+                name: "Jugada del año",
+                candidates: [
+                    {
+                        name: "La 'casi' victoria de Sas y Wini en el Truco",
+                        votes: 3
+                    },
+                    {
+                        name: "Las 33 kills de Juan en el CS",
+                        votes: 2
+                    },
+                    {
+                        name: "Goles Aéreos de Seba en Rocket",
+                        votes: 1
+                    }
+                ]
+            },
+
+            {
+                name: "Mejor aporte a la Junta",
+                candidates: [
+                    {
+                        name: "Tomi editando fotos y videos para YouTube",
+                        votes: 2
+                    },
+                    {
+                        name: "Juan con su saludo de Gordillo y leyes nacionales",
+                        votes: 3
+                    },
+                    {
+                        name: "Wini traer a Sas a La Junta",
+                        votes: 1
+                    }
+                ]
+            },
+
+            {
+                name: "Tilteo del año",
+                candidates: [
+                    {
+                        name: "Juan contra Tomi en el Euro Truck",
+                        votes: 5
+                    },
+                    {
+                        name: "Seba contra Tomi cuando le tiró un árbol en The Forest",
+                        votes: 1
+                    }
+                ]
+            },
+
+            {
+                name: "Dupla del año",
+                candidates: [
+                    { name: "Seba y Juan", votes: 6 }
+                ]
+            },
+
+            {
+                name: "Juego del año",
+                candidates: [
+                    { name: "Rocket League", votes: 3 },
+                    { name: "GTA V", votes: 1 },
+                    { name: "Garry's Mod", votes: 1 },
+                    { name: "Minecraft", votes: 1 }
+                ]
+            },
+
+            {
+                name: "Laburante del año",
+                candidates: [
+                    { name: "Wini", votes: 4 },
+                    { name: "Falopa", votes: 1 },
+                    { name: "Sas", votes: 1 }
+                ]
+            },
+
+            {
+                name: "Timbero del año",
+                candidates: [
+                    { name: "Wini", votes: 3 },
+                    { name: "Papá de Wini", votes: 2 },
+                    { name: "W I N I", votes: 1 }
+                ]
+            },
+
+            {
+                name: "Militar del año",
+                main: true,
+                candidates: [
+                    { name: "Juan", votes: 3 },
+                    { name: "Seba", votes: 2 },
+                    { name: "Sas", votes: 1 }
+                ]
+            },
+
+            {
+                name: "Cadete del año",
+                candidates: [
+                    { name: "Sas", votes: 5 },
+                    { name: "Falopa", votes: 1 }
+                ]
+            },
+
+            {
+                name: "Momento del año",
+                candidates: [
+                    {
+                        name: "La Sirena de Falopa jugando Rocket",
+                        votes: 3
+                    },
+                    {
+                        name: "Todos juntos por primera vez en Discord (prendimos cámara)",
+                        votes: 2
+                    },
+                    {
+                        name: "El famoso acuadance de Sas",
+                        votes: 1
+                    }
+                ]
+            },
+
+            {
+                name: "Desaparecido del año",
+                candidates: [
+                    { name: "Wini (Todo el año)", votes: 6 }
+                ]
+            },
+
+            {
+                name: "Juego decepción",
+                candidates: [
+                    { name: "Golf It", votes: 4 },
+                    { name: "Deceit 2", votes: 2 }
+                ]
+            },
+
+            {
+                name: "Vicio del año",
+                candidates: [
+                    { name: "Seba y Juan", votes: 3 },
+                    { name: "Seba", votes: 2 },
+                    { name: "Juan", votes: 1 }
+                ]
+            },
+
+            {
+                name: "Mejores Externos LJM",
+                candidates: [
+                    { name: "Manu (Amigo de Juan)", votes: 3 },
+                    { name: "Santiago (Amigo de Juan)", votes: 1 },
+                    { name: "Doctor (Integrante Charly)", votes: 1 },
+                    { name: "Kevin (Rosarino amigo de Youtuber y Tomi)", votes: 1 }
+                ]
+            }
+
+        ];
+
+        const resultsGrid = document.getElementById("results-grid");
+
+        function formatPercentage(votes) {
+            const percentage = (votes / totalVotes) * 100;
+
+            return new Intl.NumberFormat("es-AR", {
+                maximumFractionDigits: 1
+            }).format(percentage) + "%";
+        }
+
+        categories.forEach((category, index) => {
+
+            const winner = category.candidates.reduce((best, candidate) => {
+                return candidate.votes > best.votes ? candidate : best;
+            });
+
+            const card = document.createElement("article");
+
+            card.className = category.main
+                ? "result-card main-category"
+                : "result-card";
+
+            let candidatesHTML = "";
+
+            category.candidates.forEach(candidate => {
+
+                const percentage = (candidate.votes / totalVotes) * 100;
+
+                const isWinner = candidate.votes === winner.votes;
+
+                candidatesHTML += `
+                    <div class="candidate">
+
+                        <div class="candidate-info">
+
+                            <span class="candidate-name">
+                                ${candidate.name}
+
+                                ${isWinner
+                                    ? '<span class="winner-label">GANADOR</span>'
+                                    : ''
+                                }
+                            </span>
+
+                            <span class="candidate-percent">
+                                ${formatPercentage(candidate.votes)}
+                            </span>
+
+                        </div>
+
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                style="width: ${percentage}%">
+                            </div>
+                        </div>
+
+                    </div>
+                `;
+            });
+
+            card.innerHTML = `
+                <span class="category-number">
+                    TERNA Nº ${String(index + 1).padStart(2, "0")}
+                </span>
+
+                <h3>${category.name}</h3>
+
+                ${candidatesHTML}
+            `;
+
+            resultsGrid.appendChild(card);
+
+        });
+
+    </script>
+
+</body>
+</html>
