@@ -1,6 +1,3 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
-
 :root {
     --background: #090909;
     --background-light: #111111;
@@ -11,6 +8,46 @@
     --text-muted: #99938a;
     --border: rgba(201, 164, 92, 0.2);
     --green: #8ba878;
+
+    --header-bg: rgba(9, 9, 9, 0.95);
+    --award-a: #191711;
+    --award-b: #0e0e0e;
+    --main-a: #201b11;
+    --main-b: #121212;
+    --card-border: rgba(255, 255, 255, 0.07);
+    --candidate-text: #d5d0c7;
+    --track: #292929;
+    --fill-start: #92713a;
+    --fill-end: #e5c985;
+    --tie: #a9a49a;
+    --footer-bg: #070707;
+}
+
+/* MODO CLARO */
+
+:root[data-theme="light"] {
+    --background: #f6f1e7;
+    --background-light: #efe8db;
+    --card: #fffdf8;
+    --gold: #a8843c;
+    --gold-light: #7d5f22;
+    --text: #1d1a15;
+    --text-muted: #6a6356;
+    --border: rgba(140, 105, 40, 0.25);
+    --green: #4c7a3c;
+
+    --header-bg: rgba(246, 241, 231, 0.95);
+    --award-a: #fffaf0;
+    --award-b: #f2e9d7;
+    --main-a: #fff5df;
+    --main-b: #fbf7ef;
+    --card-border: rgba(60, 45, 20, 0.11);
+    --candidate-text: #3a342b;
+    --track: #e7dfcf;
+    --fill-start: #d9b977;
+    --fill-end: #a8843c;
+    --tie: #6f695e;
+    --footer-bg: #ebe3d4;
 }
 
 * {
@@ -44,8 +81,9 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
     border-bottom: 1px solid var(--border);
-    background: rgba(9, 9, 9, 0.95);
+    background: var(--header-bg);
 }
 
 .brand {
@@ -119,7 +157,7 @@ header {
     line-height: 1.2;
 }
 
-.hero h1 span {
+.hero h1 .gold {
     display: block;
     color: var(--gold);
 }
@@ -155,7 +193,7 @@ header {
     border: 1px solid var(--gold);
     background:
         radial-gradient(ellipse at center, rgba(201, 164, 92, 0.13), transparent 75%),
-        linear-gradient(145deg, #191711, #0e0e0e);
+        linear-gradient(145deg, var(--award-a), var(--award-b));
 }
 
 .main-award-label {
@@ -241,10 +279,17 @@ header {
     gap: 25px;
 }
 
+.results-empty {
+    grid-column: 1 / -1;
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
 .result-card {
     position: relative;
     background: var(--card);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--card-border);
     padding: 28px;
     transition: transform 0.3s, border-color 0.3s;
 }
@@ -256,7 +301,7 @@ header {
 
 .result-card.main-category {
     border-color: var(--gold);
-    background: linear-gradient(145deg, #201b11, #121212);
+    background: linear-gradient(145deg, var(--main-a), var(--main-b));
 }
 
 .category-number {
@@ -299,7 +344,7 @@ header {
 }
 
 .candidate-name {
-    color: #d5d0c7;
+    color: var(--candidate-text);
     font-size: 12px;
     font-weight: 500;
 }
@@ -314,13 +359,13 @@ header {
 .progress-bar {
     width: 100%;
     height: 5px;
-    background: #292929;
+    background: var(--track);
     overflow: hidden;
 }
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #92713a, var(--gold-light));
+    background: linear-gradient(90deg, var(--fill-start), var(--fill-end));
     transition: width 0.8s ease;
 }
 
@@ -337,13 +382,18 @@ header {
     color: var(--gold-light);
 }
 
+.winner-label.tie-label,
+.main-category .winner-label.tie-label {
+    color: var(--tie);
+}
+
 /* FOOTER */
 
 footer {
     padding: 50px 20px;
     text-align: center;
     border-top: 1px solid var(--border);
-    background: #070707;
+    background: var(--footer-bg);
 }
 
 footer h3 {
@@ -365,6 +415,7 @@ footer p {
 @media (max-width: 750px) {
     header {
         padding: 20px 5%;
+        flex-wrap: wrap;
     }
 
     .hero {
@@ -386,6 +437,17 @@ footer p {
 
     .main-award-box {
         padding: 40px 20px;
+    }
+}
+
+@media (max-width: 520px) {
+    header {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .ma-header-actions {
+        justify-content: center;
     }
 }
 

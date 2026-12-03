@@ -1,11 +1,25 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Military Awards: la ceremonia de premios de La Junta Militar.">
+    <meta name="theme-color" content="#080808">
 
     <title>Military Awards | La Junta Militar</title>
+
+    <!-- Aplica el tema guardado antes de dibujar la página (evita el parpadeo) -->
+    <script>
+        (function () {
+            try {
+                var tema = localStorage.getItem('ma-tema');
+                if (tema === 'light' || tema === 'dark') document.documentElement.setAttribute('data-theme', tema);
+            } catch (e) { }
+        })();
+    </script>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,28 +29,30 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="/Css/index.css">
+    <link rel="stylesheet" href="/Css/sitio.css">
 </head>
 
-<body>
+<body data-pagina="index">
 
     <!-- HEADER -->
 
     <header>
         <a href="#inicio" class="brand">
-            <div class="brand-symbol">LJM</div>
+            <div class="brand-symbol" data-edit="marca-simbolo">LJM</div>
 
             <div class="brand-text">
-                <h2>MILITARY AWARDS</h2>
-                <p>LA JUNTA MILITAR</p>
+                <h2 data-edit="marca-titulo">MILITARY AWARDS</h2>
+                <p data-edit="marca-subtitulo">LA JUNTA MILITAR</p>
             </div>
         </a>
 
         <nav>
-            <a href="#inicio">Inicio</a>
-            <a href="#ediciones">Ediciones pasadas</a>
-            <a href="#ganadores">Sala de los ganadores</a>
-            <a href="#votar">Votar</a>
-            <a href="#" class="login-button" onclick="openLogin(event)">Iniciar sesión</a>
+            <a href="#inicio" data-edit="nav-inicio">Inicio</a>
+            <a href="#ediciones" data-edit="nav-ediciones">Ediciones pasadas</a>
+            <a href="#ganadores" data-edit="nav-ganadores">Sala de los ganadores</a>
+            <a href="#votar" data-edit="nav-votar">Votar</a>
+            <button type="button" class="ma-theme-toggle" data-tema-boton aria-label="Cambiar tema"></button>
+            <button type="button" class="ma-session-button" data-sesion-boton>Iniciar sesión</button>
         </nav>
     </header>
 
@@ -47,31 +63,26 @@
         <section class="hero" id="inicio">
             <div class="hero-content">
 
-                <div class="hero-label">
+                <div class="hero-label" data-edit="hero-etiqueta">
                     LA CEREMONIA DE LA JUNTA MILITAR
                 </div>
 
                 <h1>
-                    MILITARY<br>
-                    <span>AWARDS</span>
+                    <span data-edit="hero-titulo-1">MILITARY</span><br>
+                    <span class="gold" data-edit="hero-titulo-2">AWARDS</span>
                 </h1>
 
                 <div class="hero-line"></div>
 
-                <p class="hero-description">
+                <p class="hero-description" data-edit="hero-descripcion">
                     Un reconocimiento a los protagonistas, las historias
                     y los momentos que marcaron el año.
                     Una celebración de nuestra historia y de quienes forman parte de ella.
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#ganadores" class="button button-gold">
-                        Sala de los ganadores
-                    </a>
-
-                    <a href="#ediciones" class="button button-outline">
-                        Explorar ediciones
-                    </a>
+                    <a href="#ganadores" class="button button-gold" data-edit="hero-boton-1">Sala de los ganadores</a>
+                    <a href="#ediciones" class="button button-outline" data-edit="hero-boton-2">Explorar ediciones</a>
                 </div>
 
             </div>
@@ -83,11 +94,11 @@
         <section class="categories" id="categorias">
 
             <div class="section-heading">
-                <div class="overline">El reconocimiento</div>
-                <h2>Las categorías</h2>
+                <div class="overline" data-edit="categorias-sobretitulo">El reconocimiento</div>
+                <h2 data-edit="categorias-titulo">Las categorías</h2>
                 <div class="gold-divider"></div>
 
-                <p>
+                <p data-edit="categorias-descripcion">
                     Diferentes distinciones para celebrar a quienes
                     hicieron historia dentro de La Junta Militar.
                 </p>
@@ -96,27 +107,27 @@
             <div class="category-grid">
 
                 <div class="category-card">
-                    <div class="category-number">I</div>
-                    <h3>Personalidad del Año</h3>
-                    <p>El reconocimiento a una figura que dejó su huella.</p>
+                    <div class="category-number" data-edit="categoria-1-numero">I</div>
+                    <h3 data-edit="categoria-1-nombre">Personalidad del Año</h3>
+                    <p data-edit="categoria-1-descripcion">El reconocimiento a una figura que dejó su huella.</p>
                 </div>
 
                 <div class="category-card">
-                    <div class="category-number">II</div>
-                    <h3>Viewer del Año</h3>
-                    <p>Una distinción para quienes acompañan y forman parte.</p>
+                    <div class="category-number" data-edit="categoria-2-numero">II</div>
+                    <h3 data-edit="categoria-2-nombre">Viewer del Año</h3>
+                    <p data-edit="categoria-2-descripcion">Una distinción para quienes acompañan y forman parte.</p>
                 </div>
 
                 <div class="category-card">
-                    <div class="category-number">III</div>
-                    <h3>Laburante del Año</h3>
-                    <p>Un homenaje al esfuerzo, el compromiso y el trabajo.</p>
+                    <div class="category-number" data-edit="categoria-3-numero">III</div>
+                    <h3 data-edit="categoria-3-nombre">Laburante del Año</h3>
+                    <p data-edit="categoria-3-descripcion">Un homenaje al esfuerzo, el compromiso y el trabajo.</p>
                 </div>
 
                 <div class="category-card">
-                    <div class="category-number">IV</div>
-                    <h3>Premios Especiales</h3>
-                    <p>Distinciones únicas para historias extraordinarias.</p>
+                    <div class="category-number" data-edit="categoria-4-numero">IV</div>
+                    <h3 data-edit="categoria-4-nombre">Premios Especiales</h3>
+                    <p data-edit="categoria-4-descripcion">Distinciones únicas para historias extraordinarias.</p>
                 </div>
 
             </div>
@@ -128,11 +139,11 @@
         <section class="hall" id="ganadores">
 
             <div class="section-heading">
-                <div class="overline">Un lugar en la historia</div>
-                <h2>Sala de los Ganadores</h2>
+                <div class="overline" data-edit="sala-sobretitulo">Un lugar en la historia</div>
+                <h2 data-edit="sala-titulo">Sala de los Ganadores</h2>
                 <div class="gold-divider"></div>
 
-                <p>
+                <p data-edit="sala-descripcion">
                     Los nombres que alcanzaron la gloria.
                     Las figuras que dejaron su marca en los Military Awards.
                 </p>
@@ -142,26 +153,22 @@
 
                 <div class="hall-card">
                     <div class="hall-icon">♛</div>
-                    <h3>El Paseo de los Famosos</h3>
-                    <p>
+                    <h3 data-edit="sala-1-titulo">El Paseo de los Famosos</h3>
+                    <p data-edit="sala-1-descripcion">
                         Un espacio dedicado a las personalidades más
                         destacadas de nuestra historia.
                     </p>
-                    <a href="#ediciones" class="button button-outline">
-                        Descubrir
-                    </a>
+                    <a href="#ediciones" class="button button-outline" data-edit="sala-1-boton">Descubrir</a>
                 </div>
 
                 <div class="hall-card">
                     <div class="hall-icon">🏆</div>
-                    <h3>El Salón de la Gloria</h3>
-                    <p>
+                    <h3 data-edit="sala-2-titulo">El Salón de la Gloria</h3>
+                    <p data-edit="sala-2-descripcion">
                         Un registro histórico de los ganadores y las
                         distinciones de cada edición.
                     </p>
-                    <a href="#ediciones" class="button button-outline">
-                        Ver ganadores
-                    </a>
+                    <a href="#ediciones" class="button button-outline" data-edit="sala-2-boton">Ver ganadores</a>
                 </div>
 
             </div>
@@ -173,11 +180,11 @@
         <section class="editions" id="ediciones">
 
             <div class="section-heading">
-                <div class="overline">Nuestra trayectoria</div>
-                <h2>Ediciones pasadas</h2>
+                <div class="overline" data-edit="ediciones-sobretitulo">Nuestra trayectoria</div>
+                <h2 data-edit="ediciones-titulo">Ediciones pasadas</h2>
                 <div class="gold-divider"></div>
 
-                <p>
+                <p data-edit="ediciones-descripcion">
                     Cada ceremonia representa un nuevo capítulo
                     en la historia de los Military Awards.
                 </p>
@@ -185,23 +192,24 @@
 
             <div class="edition-grid">
 
-                <a href="edicion-2024.html" class="edition-card">
-                    <div class="edition-year">2024</div>
-                    <h3>Primera edición</h3>
-                    <p>El comienzo de una tradición.</p>
+                <a href="/edicion-2024.html" class="edition-card">
+                    <div class="edition-year" data-edit="edicion-2024-anio">2024</div>
+                    <h3 data-edit="edicion-2024-titulo">Primera edición</h3>
+                    <p data-edit="edicion-2024-descripcion">El comienzo de una tradición.</p>
                 </a>
 
                 <a href="/edicion-2025.html" class="edition-card">
-                    <div class="edition-year">2025</div>
-                    <h3>Segunda edición</h3>
-                    <p>Un nuevo año, nuevos protagonistas.</p>
+                    <div class="edition-year" data-edit="edicion-2025-anio">2025</div>
+                    <h3 data-edit="edicion-2025-titulo">Segunda edición</h3>
+                    <p data-edit="edicion-2025-descripcion">Un nuevo año, nuevos protagonistas.</p>
                 </a>
 
-                <div class="edition-card">
-                    <div class="edition-year">2026</div>
-                    <h3>Tercera edición</h3>
-                    <p>Un nuevo capítulo de nuestra historia.</p>
-                </div>
+                <a href="/edicion-2026.html" class="edition-card edition-card-current">
+                    <span class="edition-badge" data-edit="edicion-2026-etiqueta">En curso</span>
+                    <div class="edition-year" data-edit="edicion-2026-anio">2026</div>
+                    <h3 data-edit="edicion-2026-titulo">Tercera edición</h3>
+                    <p data-edit="edicion-2026-descripcion">Un nuevo capítulo de nuestra historia.</p>
+                </a>
 
             </div>
         </section>
@@ -212,19 +220,18 @@
         <section class="voting" id="votar">
 
             <div class="section-heading">
-                <div class="overline">Tu participación</div>
-                <h2>La decisión está en tus manos</h2>
+                <div class="overline" data-edit="votar-sobretitulo">Tu participación</div>
+                <h2 data-edit="votar-titulo">La decisión está en tus manos</h2>
                 <div class="gold-divider"></div>
             </div>
 
-            <p>
+            <p data-edit="votar-descripcion">
                 Participá en los Military Awards y formá parte
                 de la elección de quienes merecen llevarse el reconocimiento.
             </p>
 
-            <a href="#" class="button button-gold" onclick="showComingSoon(event)">
-                Ir a votar
-            </a>
+            <a href="#" class="button button-gold" data-edit="votar-boton"
+                data-proximamente="El sistema de votaciones estará disponible próximamente.">Ir a votar</a>
 
         </section>
 
@@ -234,91 +241,15 @@
     <!-- FOOTER -->
 
     <footer>
-        <div class="footer-brand">MILITARY AWARDS</div>
-        <p>LA JUNTA MILITAR</p>
-        <p>Una tradición. Una historia. Un reconocimiento.</p>
-        <p style="margin-top: 20px;">© Military Awards - Todos los derechos reservados.</p>
+        <div class="footer-brand" data-edit="footer-marca">MILITARY AWARDS</div>
+        <p data-edit="footer-subtitulo">LA JUNTA MILITAR</p>
+        <p data-edit="footer-lema">Una tradición. Una historia. Un reconocimiento.</p>
+        <p class="footer-copy" data-edit="footer-copy">© Military Awards - Todos los derechos reservados.</p>
     </footer>
 
 
-    <!-- LOGIN MODAL -->
-
-        <!-- LOGIN MODAL -->
-
-    <div class="modal" id="loginModal">
-
-        <div class="login-box">
-
-            <button class="close-modal" onclick="closeLogin()">&times;</button>
-
-            <h2>Bienvenido</h2>
-
-            <div class="login-subtitle">
-                MILITARY AWARDS
-            </div>
-
-            <form onsubmit="iniciarSesion(event)">
-                <input type="text" id="loginUsuario" placeholder="Nombre de usuario" required>
-                <input type="password" id="loginPassword" placeholder="Contraseña" required>
-
-                <button type="submit" class="button button-gold">
-                    Iniciar sesión
-                </button>
-            </form>
-
-            <div class="login-note">
-                Acceso exclusivo para miembros autorizados.
-            </div>
-
-        </div>
-    </div>
-
-
-    <!-- JAVASCRIPT -->
-
-    <script>
-
-        function openLogin(event) {
-            event.preventDefault();
-            document.getElementById('loginModal').classList.add('active');
-        }
-
-        function closeLogin() {
-            document.getElementById('loginModal').classList.remove('active');
-        }
-
-        async function iniciarSesion(event) {
-            event.preventDefault();
-            const usuario = document.getElementById('loginUsuario').value;
-            const password = document.getElementById('loginPassword').value;
-
-            try {
-                const r = await fetch('/api/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ usuario, password })
-                });
-                const data = await r.json();
-                if (!r.ok) return alert(data.error || 'No se pudo iniciar sesión');
-                closeLogin();
-                alert('Bienvenido, ' + data.usuario);
-            } catch (e) {
-                alert('Error de conexión');
-            }
-        }
-
-        function showComingSoon(event) {
-            event.preventDefault();
-            alert('El sistema de votaciones estará disponible próximamente.');
-        }
-
-        document.getElementById('loginModal').addEventListener('click', function (event) {
-            if (event.target === this) {
-                closeLogin();
-            }
-        });
-
-    </script>
+    <!-- JAVASCRIPT (login, cierre de sesión, modo edición y tema) -->
+    <script src="/js/sitio.js"></script>
 
 </body>
 

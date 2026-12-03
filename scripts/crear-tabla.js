@@ -13,4 +13,16 @@ const sql = neon(process.env.DATABASE_URL || process.env.POSTGRES_URL);
       creado timestamptz default now()
     )`;
   console.log('Tabla usuarios lista');
+
+  // Textos que el admin edita desde la página (la API también la crea sola la primera vez).
+  await sql`
+    create table if not exists contenido (
+      pagina text not null,
+      clave text not null,
+      valor text not null,
+      actualizado timestamptz not null default now(),
+      actualizado_por text,
+      primary key (pagina, clave)
+    )`;
+  console.log('Tabla contenido lista');
 })();

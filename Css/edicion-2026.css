@@ -1,0 +1,99 @@
+/* EDICIÓN 2026
+   Se carga después de edicion-2025.css: solo cambia lo que hace falta. */
+
+:root {
+    --background: #0a0908;
+    --surface: #13110e;
+    --header-bg: #0d0b09;
+    --hero-a: #17130c;
+    --hero-b: #0a0908;
+    --track: #2b2720;
+    --footer-bg: #080706;
+}
+
+:root[data-theme="light"] {
+    --background: #f6f1e7;
+    --surface: #fffdf8;
+    --header-bg: #efe8db;
+    --hero-a: #f1e6cf;
+    --hero-b: #f6f1e7;
+    --track: #e7dfcf;
+    --footer-bg: #ebe3d4;
+}
+
+/* Brillo dorado en lugar del verde de 2025 */
+.hero {
+    background:
+        radial-gradient(ellipse at center, rgba(198, 164, 91, 0.14), transparent 65%),
+        linear-gradient(180deg, var(--hero-a), var(--hero-b));
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #92713a, var(--gold));
+}
+
+/* Ternas todavía sin anunciar */
+.ternas-vacias {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 50px 30px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    background: var(--surface);
+}
+
+.ternas-vacias[hidden] {
+    display: none;
+}
+
+.ternas-vacias-icono {
+    font-size: 34px;
+    margin-bottom: 16px;
+}
+
+.ternas-vacias h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.ternas-vacias p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Nominados (antes de que haya votos) */
+.nominee {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.nominee:last-child {
+    border-bottom: 0;
+}
+
+.nominee-mark {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    background: var(--gold);
+    transform: rotate(45deg);
+}
+
+.nominee .candidate-name {
+    max-width: none;
+    flex: 1;
+    font-size: 12px;
+}
+
+.nominee .winner-label,
+.nominee .tie-label {
+    margin-top: 0;
+}

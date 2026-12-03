@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>Military Awards 2026 | LJM</title>
+
+    <script>
+        (function () {
+            try {
+                var tema = localStorage.getItem('ma-tema');
+                if (tema === 'light' || tema === 'dark') document.documentElement.setAttribute('data-theme', tema);
+            } catch (e) { }
+        })();
+    </script>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <!-- Usa la base de 2025 y le cambia algunos detalles -->
+    <link rel="stylesheet" href="./Css/edicion-2025.css">
+    <link rel="stylesheet" href="./Css/edicion-2026.css">
+    <link rel="stylesheet" href="./Css/sitio.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body data-pagina="edicion-2026">
+
+    <header>
+        <a href="index.html" class="brand">
+            <div class="brand-symbol" data-edit="marca-simbolo">LJM</div>
+            <div class="brand-text">
+                <span data-edit="marca-titulo">LA JUNTA MILITAR</span>
+                <small data-edit="marca-subtitulo">MILITARY AWARDS</small>
+            </div>
+        </a>
+
+        <div class="ma-header-actions">
+            <a href="index.html" class="back-link" data-edit="volver">← VOLVER AL INICIO</a>
+            <button type="button" class="ma-theme-toggle" data-tema-boton aria-label="Cambiar tema"></button>
+            <button type="button" class="ma-session-button" data-sesion-boton>Iniciar sesión</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="hero-label" data-edit="hero-etiqueta">TERCERA EDICIÓN</p>
+            <h1>
+                <span data-edit="hero-titulo-1">MILITARY</span>
+                <span class="gold" data-edit="hero-titulo-2">AWARDS</span>
+            </h1>
+            <div class="hero-line"></div>
+            <p class="hero-description" data-edit="hero-descripcion">
+                La tercera edición ya está en marcha. Nuevos momentos, nuevas historias
+                y nuevos candidatos para el reconocimiento más esperado de La Junta Militar.
+            </p>
+            <div class="edition-year" data-edit="hero-anio">2026</div>
+        </section>
+
+        <section class="main-award">
+            <div class="main-award-box">
+                <p class="main-award-label" data-edit="premio-etiqueta">MÁXIMO RECONOCIMIENTO</p>
+                <h2 data-edit="premio-titulo">MILITAR DEL AÑO 2026</h2>
+
+                <div class="main-award-divider"></div>
+
+                <p class="main-award-winner" data-edit="premio-ganador">¿QUIÉN SERÁ?</p>
+
+                <p class="main-award-description" data-edit="premio-descripcion">
+                    El ganador se conocerá en la ceremonia. Hasta entonces, todo puede pasar.
+                </p>
+
+                <div class="official-winner" data-edit="premio-sello">PRÓXIMAMENTE</div>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div class="section-heading">
+                <p data-edit="resultados-sobretitulo">LOS NOMINADOS</p>
+                <h2>
+                    <span data-edit="resultados-titulo">TERNAS</span>
+                    <span class="gold" data-edit="resultados-anio">2026</span>
+                </h2>
+                <div class="gold-divider"></div>
+                <small id="resumen-ternas"></small>
+            </div>
+
+            <div class="ternas-vacias" id="ternas-vacias" hidden>
+                <div class="ternas-vacias-icono" aria-hidden="true">🏆</div>
+                <h3 data-edit="vacio-titulo">Las ternas todavía no se anunciaron</h3>
+                <p data-edit="vacio-texto">Muy pronto vas a poder conocer a todos los nominados de esta edición.</p>
+            </div>
+
+            <div class="results-grid" id="results-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-brand" data-edit="footer-marca">LA JUNTA MILITAR</div>
+        <p data-edit="footer-subtitulo">MILITARY AWARDS 2026</p>
+        <small data-edit="footer-lema">La historia continúa.</small>
+    </footer>
+
+    <script src="./js/sitio.js"></script>
+    <script src="./js/ternas.js"></script>
+
+    <!-- TERNAS 2026: se cargan desde «Editar página» → «Editar ternas».
+         Mientras el total de votantes sea 0 se muestran como nominaciones. -->
+    <script>
+        const datos2026 = {
+            totalVotes: 0,
+            categories: []
+        };
+
+        function plural(cantidad, singular, plural) {
+            return cantidad + " " + (cantidad === 1 ? singular : plural);
+        }
+
+        function etiquetaEstado(estado) {
+            if (estado === "oficial") return '<span class="winner-label official-label">GANADOR OFICIAL</span>';
+            if (estado === "ganador") return '<span class="winner-label">GANADOR</span>';
+            if (estado === "empate") return '<span class="tie-label">EMPATE EN VOTOS</span>';
+            return "";
+        }
+
+        function dibujarTernas(datos, h) {
+            const resultsGrid = document.getElementById("results-grid");
+            const vacias = document.getElementById("ternas-vacias");
+            const hayVotos = datos.totalVotes > 0;
+
+            resultsGrid.replaceChildren();
+            vacias.hidden = datos.categories.length > 0;
+
+            document.getElementById("resumen-ternas").textContent = datos.categories.length
+                ? plural(datos.categories.length, "CATEGORÍA", "CATEGORÍAS") + " · " +
+                  (hayVotos ? plural(datos.totalVotes, "VOTANTE", "VOTANTES") : "VOTACIÓN PRÓXIMAMENTE")
+                : "PRÓXIMAMENTE";
+
+            datos.categories.forEach((category, index) => {
+                const card = document.createElement("article");
+                card.className = category.main ? "result-card destacada" : "result-card";
+
+                let candidatesHTML;
+
+                if (hayVotos) {
+                    // Con votos: igual que 2025, con porcentajes y barras.
+                    candidatesHTML = category.candidates.map(candidate => {
+                        const estado = h.estadoCandidato(candidate, category);
+                        return `
+                            <div class="candidate">
+                                <div class="candidate-info">
+                                    <span class="candidate-name">${h.escapeHTML(candidate.name)}</span>
+                                    <div class="candidate-result">
+                                        <span class="candidate-percent">${h.formatoPorcentaje(candidate.votes, datos.totalVotes)}</span>
+                                        <span class="candidate-votes">${plural(candidate.votes, "voto", "votos")}</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill ${estado === "oficial" ? "official-fill" : ""}"
+                                         style="width: ${h.anchoBarra(candidate.votes, datos.totalVotes)}%"></div>
+                                </div>
+                                ${etiquetaEstado(estado)}
+                            </div>
+                        `;
+                    }).join("");
+                } else {
+                    // Sin votos todavía: lista de nominados.
+                    candidatesHTML = category.candidates.map(candidate => {
+                        const estado = candidate.official ? "oficial" : candidate.winner ? "ganador" : null;
+                        return `
+                            <div class="nominee">
+                                <span class="nominee-mark" aria-hidden="true"></span>
+                                <span class="candidate-name">${h.escapeHTML(candidate.name)}</span>
+                                ${etiquetaEstado(estado)}
+                            </div>
+                        `;
+                    }).join("");
+                }
+
+                card.innerHTML = `
+                    <div class="main-category">
+                        <span class="category-number">${String(index + 1).padStart(2, "0")}</span>
+                        <h3>${h.escapeHTML(category.name)}</h3>
+                    </div>
+                    <div class="candidate-list">
+                        ${candidatesHTML || '<p class="results-empty">Nominados por anunciar.</p>'}
+                    </div>
+                `;
+
+                resultsGrid.appendChild(card);
+            });
+        }
+
+        Ternas.iniciar({ datos: datos2026, render: dibujarTernas });
+    </script>
+
+</body>
+
+</html>
